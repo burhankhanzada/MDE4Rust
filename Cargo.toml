@@ -1,5 +1,3 @@
 [workspace]
 resolver = "3"
-members = [
-    "ecore"
-]
+members = ["ecore", "example_app"]
