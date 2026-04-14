@@ -9,6 +9,7 @@ pub trait EReference {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EReferenceImpl {
     pub containment: Option<bool>,
     pub container: Option<bool>,

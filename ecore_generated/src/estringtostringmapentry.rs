@@ -9,6 +9,7 @@ pub trait EStringToStringMapEntry {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EStringToStringMapEntryImpl {
     pub key: Option<String>,
     pub value: Option<String>,

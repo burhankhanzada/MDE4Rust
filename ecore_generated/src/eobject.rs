@@ -9,6 +9,7 @@ pub trait EObject {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EObjectImpl {
     pub metaElementID: Option<i32>,
     pub eContentUnion: Option<Rc<RefCell<dyn EObject>>>,

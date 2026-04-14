@@ -9,6 +9,7 @@ pub trait ENamedElement {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct ENamedElementImpl {
     pub name: Option<String>,
     }

@@ -9,6 +9,7 @@ pub trait EEnumLiteral {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EEnumLiteralImpl {
     pub value: Option<i32>,
     pub instance: Option<String>,

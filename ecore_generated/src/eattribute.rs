@@ -9,6 +9,7 @@ pub trait EAttribute {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EAttributeImpl {
     pub iD: Option<bool>,
     pub eAttributeType: Option<Rc<RefCell<dyn EDataType>>>,

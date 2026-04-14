@@ -9,6 +9,7 @@ pub trait EObjectContainer {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EObjectContainerImpl {
     pub container: Option<Rc<RefCell<dyn EObject>>>,
     }

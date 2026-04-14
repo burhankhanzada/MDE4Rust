@@ -9,6 +9,7 @@ pub trait EModelElement {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EModelElementImpl {
     pub eAnnotations: Option<Rc<RefCell<dyn EAnnotation>>>,
     }

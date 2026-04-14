@@ -1,0 +1,8 @@
+[package]
+name = "example_app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ecore_generated = { path = "../ecore_generated" }
+uml_generated = { path = "../uml_generated" }

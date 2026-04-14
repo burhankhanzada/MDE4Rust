@@ -9,6 +9,7 @@ pub trait EOperation {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EOperationImpl {
     pub eContainingClass: Option<Rc<RefCell<dyn EClass>>>,
     pub eTypeParameters: Option<Rc<RefCell<dyn ETypeParameter>>>,

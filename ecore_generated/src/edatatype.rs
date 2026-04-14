@@ -9,6 +9,7 @@ pub trait EDataType {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EDataTypeImpl {
     pub serializable: Option<bool>,
     }

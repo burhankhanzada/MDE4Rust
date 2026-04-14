@@ -9,6 +9,7 @@ pub trait EGenericType {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EGenericTypeImpl {
     pub eUpperBound: Option<Rc<RefCell<dyn EGenericType>>>,
     pub eTypeArguments: Option<Rc<RefCell<dyn EGenericType>>>,

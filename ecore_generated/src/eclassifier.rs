@@ -9,6 +9,7 @@ pub trait EClassifier {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EClassifierImpl {
     pub instanceClassName: Option<String>,
     pub instanceClass: Option<String>,

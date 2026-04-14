@@ -9,6 +9,7 @@ pub trait EStructuralFeature {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EStructuralFeatureImpl {
     pub changeable: Option<bool>,
     pub volatile: Option<bool>,

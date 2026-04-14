@@ -9,6 +9,7 @@ pub trait EEnum {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EEnumImpl {
     pub eLiterals: Option<Rc<RefCell<dyn EEnumLiteral>>>,
     }

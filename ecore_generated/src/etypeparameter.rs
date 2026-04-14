@@ -9,6 +9,7 @@ pub trait ETypeParameter {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct ETypeParameterImpl {
     pub eBounds: Option<Rc<RefCell<dyn EGenericType>>>,
     }

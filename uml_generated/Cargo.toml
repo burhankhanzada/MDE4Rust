@@ -1,0 +1,7 @@
+[package]
+name = "uml_generated"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ecore_generated = { path = "../ecore_generated" }

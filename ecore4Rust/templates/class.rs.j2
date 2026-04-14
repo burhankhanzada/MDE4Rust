@@ -9,6 +9,7 @@ pub trait {{ class.name }} {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct {{ class.name }}Impl {
     {% for attr in class.attributes -%}
     pub {{ attr.name }}: Option<{{ attr.rust_type }}>,

@@ -9,6 +9,7 @@ pub trait EAnnotation {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EAnnotationImpl {
     pub source: Option<String>,
     pub details: Option<String>,

@@ -9,6 +9,7 @@ pub trait EObjectAny {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EObjectAnyImpl {
     pub any: Option<String>,
     }

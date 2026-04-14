@@ -9,6 +9,7 @@ pub trait EPackage {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EPackageImpl {
     pub nsURI: Option<String>,
     pub nsPrefix: Option<String>,

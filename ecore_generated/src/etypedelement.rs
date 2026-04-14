@@ -9,6 +9,7 @@ pub trait ETypedElement {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct ETypedElementImpl {
     pub ordered: Option<bool>,
     pub unique: Option<bool>,

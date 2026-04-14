@@ -9,6 +9,7 @@ pub trait EFactory {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EFactoryImpl {
     pub ePackage: Option<Rc<RefCell<dyn EPackage>>>,
     }

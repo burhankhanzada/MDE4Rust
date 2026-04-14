@@ -9,6 +9,7 @@ pub trait EClass {
     // Abstract interface representing the EClass
 }
 
+#[derive(Default)]
 pub struct EClassImpl {
     pub r#abstract: Option<bool>,
     pub interface: Option<bool>,
