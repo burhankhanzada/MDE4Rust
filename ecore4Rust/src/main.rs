@@ -32,8 +32,10 @@ fn map_ecore_type(etype: &str) -> String {
         "#//EInt" => "i32".to_string(),
         "#//EDouble" => "f64".to_string(),
         "#//EFloat" => "f32".to_string(),
+        "#//EJavaObject" => "String".to_string(),
+        "#//EEnumerator" => "String".to_string(),
+        "#//EDate" => "String".to_string(),
         _ => {
-            // Strip the "#//" prefix if it exists to get the generic type
             etype.replace("#//", "")
         }
     }
@@ -69,14 +71,23 @@ fn main() {
                     for child in node.children() {
                         if child.tag_name().name() == "eStructuralFeatures" {
                             let feat_type = child.attribute(("http://www.w3.org/2001/XMLSchema-instance", "type")).unwrap_or("");
-                            let name = child.attribute("name").unwrap_or("unnamed").to_string();
+                            let mut name = child.attribute("name").unwrap_or("unnamed").to_string();
+                            if name == "abstract" {
+                                name = "r#abstract".to_string();
+                            }
+                            if name == "type" {
+                                name = "r#type".to_string();
+                            }
+                            
                             let e_type = child.attribute("eType").unwrap_or("#//EObject");
                             
                             // Map attributes vs references
                             if feat_type == "ecore:EAttribute" {
+                                let mut rust_type = map_ecore_type(e_type);
+                                if rust_type == "EObject" { rust_type = "String".to_string(); }
                                 e_class.attributes.push(ERustAttribute {
                                     name,
-                                    rust_type: map_ecore_type(e_type),
+                                    rust_type,
                                 });
                             } else if feat_type == "ecore:EReference" {
                                 e_class.references.push(ERustReference {
@@ -94,14 +105,47 @@ fn main() {
 
     println!("Total EClasses extracted: {}", generated_classes.len());
     
-    // Demonstrate Code Generation
-    if !generated_classes.is_empty() {
-        println!("\n--- Generated Output for '{}' ---", generated_classes[0].name);
-        
-        let template = ClassTemplate { class: &generated_classes[0] };
+    // --- Phase 4: Serialization to Disk ---
+    let output_dir = "../ecore_generated";
+    let src_dir = format!("{}/src", output_dir);
+    if let Err(e) = fs::create_dir_all(&src_dir) {
+        eprintln!("Failed to create output directory {}: {}", src_dir, e);
+        return;
+    }
+
+    // 1. Write the Cargo.toml
+    let cargo_toml_content = r#"[package]
+name = "ecore_generated"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+"#;
+    fs::write(format!("{}/Cargo.toml", output_dir), cargo_toml_content)
+        .expect("Failed to write Cargo.toml");
+
+    let mut mod_rs_content = String::from("// Auto-generated Ecore Framework\n\n");
+
+    // 2. Iterate and write modules
+    for ref_class in &generated_classes {
+        let module_name = ref_class.name.to_lowercase();
+        let file_path = format!("{}/{}.rs", src_dir, module_name);
+
+        let template = ClassTemplate { class: ref_class };
         match template.render() {
-            Ok(code) => println!("{}", code),
-            Err(e) => eprintln!("Template rendering error: {}", e),
+            Ok(code) => {
+                fs::write(&file_path, code).expect(&format!("Failed to write {}", file_path));
+                // Add to lib.rs
+                mod_rs_content.push_str(&format!("pub mod {};\n", module_name));
+                mod_rs_content.push_str(&format!("pub use {}::*;\n", module_name));
+            }
+            Err(e) => eprintln!("Template rendering error for {}: {}", ref_class.name, e),
         }
     }
+
+    // 3. Write lib.rs
+    fs::write(format!("{}/lib.rs", src_dir), mod_rs_content)
+        .expect("Failed to write lib.rs");
+
+    println!("Successfully generated 'ecore_generated' crate to {}", output_dir);
 }
